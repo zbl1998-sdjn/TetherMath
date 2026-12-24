@@ -1,0 +1,54 @@
+name: test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/arduino-lint-action@v2
+        with:
+          library-manager: submit
+          compliance: strict
+
+  numbers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: zbl1998-sdjn/rov-fiber-tether-tools
+          path: calculators
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Expected values from the calculators
+        run: node test/make-cases.mjs calculators > test/cases.h
+      - name: Compare
+        run: g++ -std=c++11 -Wall -Wextra -Werror -Isrc test/test.cpp src/TetherMath.cpp -o tests && ./tests
+
+  boards:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - fqbn: arduino:avr:uno
+            core: arduino:avr
+          - fqbn: arduino:samd:mkrwifi1010
+            core: arduino:samd
+          - fqbn: esp32:esp32:esp32
+            core: esp32:esp32
+            urls: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: ${{ matrix.fqbn }}
+          platforms: |
+            - name: ${{ matrix.core }}
+              source-url: ${{ matrix.urls }}
+          sketch-paths: |
+            - examples
