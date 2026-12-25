@@ -1,4 +1,4 @@
 test/cases.h
-tests
+/tests
 /rust/target
 /rust/Cargo.lock
