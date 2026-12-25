@@ -65,6 +65,20 @@ float reachM(float pullPerM, float limitN, float bendsDegPerM, float friction) {
   return logf(1.0f + x) / growthPerM;
 }
 
+float pullLeftOnSlope(float pullN, float robotKg, float climbDeg) {
+  const float angle = radians_(climbDeg);
+  const float left = pullN * cosf(angle) - robotKg * GRAVITY * sinf(angle);
+  return notNegative(left < pullN ? left : pullN);
+}
+
+float pullLeftOnReturn(float pullN, float robotKg, float climbDeg) { return pullLeftOnSlope(pullN, robotKg, -climbDeg); }
+
+float pullLeftInWater(float thrustN, float fullSpeed, float waterSpeed) {
+  if (fullSpeed <= 0) return 0;
+  const float share = waterSpeed / fullSpeed;
+  return thrustN * notNegative(1.0f - share * share);
+}
+
 float linkMarginDb(float txDbm, float sensitivityDbm, float lossDb) { return txDbm - sensitivityDbm - lossDb; }
 
 float routeLossDb(float km, float dbPerKm, float otherDb) { return km * dbPerKm + otherDb; }

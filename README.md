@@ -32,6 +32,8 @@ A straight meter adds weight × friction. A bend multiplies the pull that is alr
 | `pullAtRobot` | Pull at the robot with the bends spread evenly over the route |
 | `pullIfBendsComeLast` | The worst case: all bends at the far end |
 | `reachM` | Distance at which the pull reaches a limit |
+| `pullLeftOnSlope`, `pullLeftOnReturn` | Pull that a ground robot has left on a slope, and on the way back |
+| `pullLeftInWater` | Thrust that an ROV has left for its tether |
 | `routeLossDb`, `linkMarginDb`, `linkReachKm` | Loss, margin and longest route of a fiber link |
 
 Units: m, mm, g per m, N, degrees, dB, dBm. Use a water density of `SEA_WATER` for the sea.
@@ -44,6 +46,8 @@ Units: m, mm, g per m, N, degrees, dB, dBm. Use a water density of `SEA_WATER` f
 - Do not use it as a safety device.
 
 The same calculation with drawings runs in the browser: [cable pull calculator](https://www.fiberopticlinks.com/tools/cable-pull-calculator/) and [link budget calculator](https://www.fiberopticlinks.com/tools/optical-link-budget-calculator/).
+
+For Rust there is a [crate with the same functions](rust/).
 
 ## Who makes this
 

@@ -1,0 +1,16 @@
+[package]
+name = "tethermath"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Cable pull, reach and fiber link margin for tethered robots: ROVs, pipe crawlers and ground robots."
+license = "MIT"
+homepage = "https://www.fiberopticlinks.com/tools/cable-pull-calculator/"
+repository = "https://github.com/zbl1998-sdjn/TetherMath"
+documentation = "https://docs.rs/tethermath"
+readme = "README.md"
+keywords = ["robotics", "rov", "tether", "cable", "fiber-optic"]
+categories = ["science::robotics", "mathematics"]
+include = ["src/**", "tests/**", "examples/**", "README.md", "LICENSE", "Cargo.toml"]
+
+[dependencies]

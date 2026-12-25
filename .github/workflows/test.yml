@@ -26,9 +26,21 @@ jobs:
         with:
           node-version: 22
       - name: Expected values from the calculators
-        run: node test/make-cases.mjs calculators > test/cases.h
+        run: node test/make-cases.mjs calculators
       - name: Compare
         run: g++ -std=c++11 -Wall -Wextra -Werror -Isrc test/test.cpp src/TetherMath.cpp -o tests && ./tests
+
+  rust:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.70 stable --profile minimal --component clippy
+      - run: cargo +stable clippy --all-targets -- -D warnings
+      - run: cargo +stable test
+      - run: cargo +1.70 test
 
   boards:
     runs-on: ubuntu-latest
