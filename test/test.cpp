@@ -45,6 +45,16 @@ static void trackerFollowsTheRoute() {
   near("tracker reset", tracker.pullN() + tracker.distanceM(), 0);
 }
 
+static void slopesMatchTheCalculators() {
+  for (const double *s : SLOPES) {
+    near("on the slope", pullLeftOnSlope(s[0], s[1], s[2]), s[3], 1e-3);
+    near("on the way back", pullLeftOnReturn(s[0], s[1], s[2]), s[4], 1e-3);
+  }
+  near("half speed", pullLeftInWater(80, 2, 1), 60);
+  near("too fast", pullLeftInWater(80, 1.5f, 2), 0);
+  near("no full speed", pullLeftInWater(80, 0, 1), 0);
+}
+
 static void limitsAndLight() {
   near("no pull, no limit", reachM(0, 50, 0.1f, 0.35f), -1);
   near("no usable pull", reachM(0.1f, 0, 0, 0.35f), 0);
@@ -57,6 +67,7 @@ static void limitsAndLight() {
 int main() {
   compareWithCalculators();
   trackerFollowsTheRoute();
+  slopesMatchTheCalculators();
   limitsAndLight();
   printf("%d checks, %d failures\n", checks, failures);
   return failures ? 1 : 0;

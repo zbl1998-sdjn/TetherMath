@@ -9,6 +9,9 @@ pullAfterBend	KEYWORD2
 pullAtRobot	KEYWORD2
 pullIfBendsComeLast	KEYWORD2
 reachM	KEYWORD2
+pullLeftOnSlope	KEYWORD2
+pullLeftOnReturn	KEYWORD2
+pullLeftInWater	KEYWORD2
 linkMarginDb	KEYWORD2
 routeLossDb	KEYWORD2
 linkReachKm	KEYWORD2

@@ -47,6 +47,17 @@ float pullIfBendsComeLast(float pullPerM, float lengthM, float bendsDeg, float f
    Returns a negative number when the cable never reaches the limit. */
 float reachM(float pullPerM, float limitN, float bendsDegPerM, float friction);
 
+/* Pull in N that a ground robot has left for its cable on a slope. pullN: measured on level ground.
+   climbDeg: positive = uphill. Downhill the result is not raised above pullN. */
+float pullLeftOnSlope(float pullN, float robotKg, float climbDeg);
+
+/* What is left when the robot drives the same slope back. 0 = it gets down but not back up. */
+float pullLeftOnReturn(float pullN, float robotKg, float climbDeg);
+
+/* Thrust in N that an ROV has left for its tether. Both speeds in the same unit.
+   waterSpeed: speed of the vehicle plus the current against it. */
+float pullLeftInWater(float thrustN, float fullSpeed, float waterSpeed);
+
 /* Optical power left above the receiver sensitivity, in dB. */
 float linkMarginDb(float txDbm, float sensitivityDbm, float lossDb);
 
