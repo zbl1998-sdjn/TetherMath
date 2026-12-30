@@ -40,4 +40,4 @@ The same calculation with drawings runs in the browser: [cable pull calculator](
 
 ## Who makes this
 
-OPTYRON supplies [fiber optic spools and transceivers](https://www.fiberopticlinks.com/) for civilian robots. The crate works for any cable. MIT License.
+OPTYRON supplies [fiber optic spools and transceivers](https://www.fiberopticlinks.com/) for robots. The crate works for any cable. MIT License.
