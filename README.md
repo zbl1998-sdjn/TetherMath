@@ -51,4 +51,4 @@ For Rust there is a [crate with the same functions](rust/).
 
 ## Who makes this
 
-OPTYRON supplies [fiber optic spools and transceivers](https://www.fiberopticlinks.com/) for civilian robots. The library works for any cable. MIT License.
+OPTYRON supplies [fiber optic spools and transceivers](https://www.fiberopticlinks.com/) for robots. The library works for any cable. MIT License.
